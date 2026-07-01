@@ -6,7 +6,7 @@ const label = "PSL";
 
 const TITLE = "🔗 Link Creator";
 // https://bugzilla.mozilla.org/show_bug.cgi?id=1816870
-const TAB = "\u00A0\u00A0\u00A0\u00A0";
+const TAB = "\u{A0}".repeat(4);
 
 const ALARM = "update";
 
@@ -40,23 +40,23 @@ const IPv6address = String.raw`(?:(?:(?:\p{AHex}{1,4}:){6}|::(?:\p{AHex}{1,4}:){
 // URI/IRI regular expression
 const aIRI = String.raw`([a-zA-Z][a-zA-Z\d+.-]*:)(//((?:${iunreserved}|${pct_encoded}|[${sub_delims}:])*@)?(\[${IPv6address}\]|${IPv4address}|(?:${iunreserved}|${pct_encoded}|[${sub_delims}])*)(:\d*)?(?:/${ipchar}*)*|/(?:${ipchar}+(?:/${ipchar}*)*)?|${ipchar}+(?:/${ipchar}*)*)(\?(?:${ipchar}|[${iprivate}/?])*)?(#(?:${ipchar}|[/?])*)?`;
 const IRI = new RegExp(aIRI, "gu");
-const IRIRE = new RegExp(`^${aIRI}$`, "u");
+const IRI_RE = new RegExp(`^${aIRI}$`, "u");
 
 // URL regular expression
-const aURL = String.raw`(((?:https?|ftp):)?//)?((?:(?:${iunreserved}|${pct_encoded}|[${sub_delims}])+)(?::(?:${iunreserved}|${pct_encoded}|[${sub_delims}:])*)?@)?(\[${IPv6address}\]|${IPv4}|((?:(?:\w|${ucschar})(?:(?:[\w-]|${ucschar}){0,61}(?:\w|${ucschar}))?\.)+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63}))\.?)(:(\d{1,5}))?((?:/${ipchar}*)*)(\?(?:${ipchar}|[${iprivate}/?])*)?(#(?:${ipchar}|[/?])*)?`;
+const aURL = String.raw`(((?:https?|ftp):)?//)?((?:(?:${iunreserved}|${pct_encoded}|[${sub_delims}])+)(?::(?:${iunreserved}|${pct_encoded}|[${sub_delims}:])*)?@)?(\[${IPv6address}\]|${IPv4}|((?:(?:[a-z\d]|${ucschar})(?:(?:[a-z\d-]|${ucschar}){0,61}(?:[a-z\d]|${ucschar}))?\.)+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63}))\.?)(:(\d{1,5}))?((?:/${ipchar}*)*)(\?(?:${ipchar}|[${iprivate}/?])*)?(#(?:${ipchar}|[/?])*)?`;
 // const URL = RegExp(aURL, "iu");
-const URLRE = new RegExp(`^${aURL}$`, "iu");
+const URL_RE = new RegExp(`^${aURL}$`, "iu");
 
 // E-mail address regular expression
 // \p{Open_Punctuation} \p{Close_Punctuation} \p{Dash_Punctuation} \p{Connector_Punctuation} \p{Math_Symbol}
-const aMAIL = String.raw`^((?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+")(?:(?:[\p{Ps}\s_]+dot[\p{Pe}\s_]+|\.)(?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+"))*)(?:[\p{Ps}\s_]+(?:at|@)[\p{Pe}\s_]+|\s*@\s*)(\[(?:IPv6:(${IPv6address})|(${IPv4}))\]|((?:(?:\w|${ucschar})(?:(?:[\w-]|${ucschar}){0,61}(?:\w|${ucschar}))?(?:[\p{Ps}\s_]+dot[\p{Pe}\s_]+|\.))+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63})))$`;
-const MAILRE = new RegExp(aMAIL, "iu");
-const aEMAIL = String.raw`((?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+")(?:\.(?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+"))*)@(\[(?:IPv6:(${IPv6address})|(${IPv4}))\]|((?:(?:\w|${ucschar})(?:(?:[\w-]|${ucschar}){0,61}(?:\w|${ucschar}))?\.)+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63})))`;
+const aMAIL = String.raw`^((?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+")(?:(?:[\p{Ps}\s_]+dot[\p{Pe}\s_]+|\.)(?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+"))*)(?:[\p{Ps}\s_]+(?:at|@)[\p{Pe}\s_]+|\s*@\s*)(\[(?:IPv6:(${IPv6address})|(${IPv4}))\]|((?:(?:[a-z\d]|${ucschar})(?:(?:[a-z\d-]|${ucschar}){0,61}(?:[a-z\d]|${ucschar}))?(?:[\p{Ps}\s_]+(?:dot|\.)[\p{Pe}\s_]+|\.))+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63})))$`;
+const MAIL_RE = new RegExp(aMAIL, "iu");
+const aEMAIL = String.raw`((?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+")(?:\.(?:(?:[^@"(),:;<>[\\\].\s]|\\[^():;<>.])+|"(?:[^"\\]|\\.)+"))*)@(\[(?:IPv6:(${IPv6address})|(${IPv4}))\]|((?:(?:[a-z\d]|${ucschar})(?:(?:[a-z\d-]|${ucschar}){0,61}(?:[a-z\d]|${ucschar}))?\.)+(?:xn--[a-z\d-]{0,58}[a-z\d]|(?:[a-z]|${ucschar}){2,63})))`;
 const EMAIL = new RegExp(aEMAIL, "giu");
-const EMAILRE = new RegExp(`^${aEMAIL}$`, "iu");
+const EMAIL_RE = new RegExp(`^${aEMAIL}$`, "iu");
 
 // Telephone number regular expression
-const TELRE = /^(?:(?:\+|00|011)[./\s-]*([17]|2[1-69]?\d|3[578]?\d|42?\d|5[09]?\d|6[789]?\d|8[0578]?\d|9[679]?\d)[./\s-]*)?(?:\(([a-z\d]{1,4})\)[./\s-]*)?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?([a-z\d]{1,14})(?:[./;\s-]*e?xt?[./=\s-]*(\d{1,14}))?$/iu;
+const TEL_RE = /^(?:(?:\+|00|011)[./\s-]*([17]|2[1-69]?\d|3[578]?\d|42?\d|5[09]?\d|6[789]?\d|8[0578]?\d|9[679]?\d)[./\s-]*)?(?:\(([a-z\d]{1,4})\)[./\s-]*)?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?(?:([a-z\d]{1,6})[./\s-])?([a-z\d]{1,14})(?:[./;\s-]*e?xt?[./=\s-]*(\d{1,14}))?$/iu;
 
 
 const numberFormat = new Intl.NumberFormat();
@@ -146,21 +146,25 @@ let exceptions_pattern = null;
  * @returns {void}
  */
 function notification(title, message) {
-	if (settings.send) {
-		console.log(title, message);
-		browser.notifications.create({
-			type: "basic",
-			iconUrl: browser.runtime.getURL("icons/icon_128.png"),
-			title,
-			message
-		});
+	if (!settings.send) {
+		return;
 	}
+
+	console.log(title, message);
+	browser.notifications.create({
+		type: "basic",
+		iconUrl: browser.runtime.getURL("icons/icon_128.png"),
+		title,
+		message
+	});
 }
 
 browser.notifications.onClicked.addListener((notificationId) => {
 	const url = notifications.get(notificationId);
 
-	if (url) {
+	if (url == null) {
+		browser.runtime.openOptionsPage();
+	} else if (url) {
 		browser.tabs.create({ url });
 	}
 });
@@ -268,7 +272,7 @@ function lettersToNumbers(text) {
  * @param {string} hostname
  * @returns {string}
  */
-function punycode(hostname) {
+function idna_encode(hostname) {
 	return new URL(`https://${hostname}`).hostname;
 }
 
@@ -280,7 +284,7 @@ function punycode(hostname) {
  */
 function validSuffix(hostname) {
 	if (settings.suffix && suffixes_pattern && hostname) {
-		const adomain = punycode(hostname);
+		const adomain = idna_encode(hostname);
 		const suffixResult = suffixes_pattern.exec(adomain);
 		if (suffixResult) {
 			const exceptionResult = exceptions_pattern.exec(adomain);
@@ -305,7 +309,7 @@ function validSuffix(hostname) {
  * @returns {boolean}
  */
 function checkURL(text, iri) {
-	const aurl = URLRE.exec(text);
+	const aurl = URL_RE.exec(text);
 	if (aurl) {
 		if (validSuffix(aurl[5])) {
 			return true;
@@ -323,7 +327,7 @@ function checkURL(text, iri) {
  * @returns {URL|null}
  */
 function getURL(text) {
-	const aurl = URLRE.exec(text);
+	const aurl = URL_RE.exec(text);
 	if (aurl) {
 		const [, scheme, authority, , , host, port, aport] = aurl;
 		text = (authority ? "" : `http${settings.https || port && Number.parseInt(aport, 10) === 443 ? "s" : ""}:`) + (scheme ? "" : "//") + text;
@@ -342,7 +346,7 @@ function getURL(text) {
  * @returns {string|null}
  */
 function getEmail(text) {
-	const amail = MAILRE.exec(text);
+	const amail = MAIL_RE.exec(text);
 	if (amail) {
 		const [, user, domain, ipv6, ipv4, host] = amail;
 		const re = /[\p{Ps}\s_]+dot[\p{Pe}\s_]+/giu;
@@ -385,7 +389,7 @@ function getMail(text) {
  * @returns {string|null}
  */
 function getEmailHost(text) {
-	const amail = EMAILRE.exec(text);
+	const amail = EMAIL_RE.exec(text);
 	if (amail) {
 		const [, , domain, ipv6, ipv4] = amail;
 		text = ipv6 ? `[${ipv6}]` : ipv4 || domain;
@@ -401,7 +405,7 @@ function getEmailHost(text) {
  * @returns {string|null}
  */
 function getPhone(text) {
-	const atel = TELRE.exec(text);
+	const atel = TEL_RE.exec(text);
 	if (atel) {
 		let output = "";
 
@@ -516,16 +520,14 @@ function delay(delay) {
 /**
  * Potentially adjust context menu display if it is shown.
  *
- * @param {Object} info
- * @param {Object} tab
+ * @param {object} info
+ * @param {object} tab
  * @returns {Promise<void>}
  * @throws {Error}
  */
 async function handleMenuShown(info, tab) {
 	console.log(info);
-	let text = info.selectionText;
-
-	text &&= text.trim().normalize();
+	const text = info.selectionText?.trim().normalize();
 
 	await buildMenu(text, info.linkUrl, tab);
 
@@ -535,17 +537,15 @@ async function handleMenuShown(info, tab) {
 /**
  * Handle selection of a context menu item.
  *
- * @param {Object} info
- * @param {Object} tab
+ * @param {object} info
+ * @param {object} tab
  * @returns {Promise<void>}
  * @throws {Error}
  */
 async function handleMenuChoosen(info, tab) {
 	console.log(info);
-	let text = info.selectionText;
+	const text = info.selectionText?.trim().normalize();
 	const { linkUrl } = info;
-
-	text &&= text.trim().normalize();
 
 	const urls = [];
 
@@ -560,7 +560,7 @@ async function handleMenuChoosen(info, tab) {
 			let tel = null;
 
 			if (text) {
-				const iri = IRIRE.exec(text);
+				const iri = IRI_RE.exec(text);
 				if (iri) {
 					console.assert(!URL.canParse || URL.canParse(text), "Error: Invalid URI");
 					uri = new URL(text);
@@ -790,18 +790,20 @@ async function handleMenuChoosen(info, tab) {
 		case TYPE.SHORT:
 			if (amenuItemId === TYPE.COPY) {
 				browser.tabs.sendMessage(tab.id, { type: CONTENT }).then((message) => {
-					if (message.type === CONTENT) {
-						const { links } = message;
-						if (links.length) {
-							const [link] = links;
-							copyToClipboard(link, link);
-						} else {
-							console.error("Error: No short URLs found", links);
-						}
-						// console.log(message);
+					if (message.type !== CONTENT) {
+						return;
 					}
+
+					const { links } = message;
+					if (links.length) {
+						const [link] = links;
+						copyToClipboard(link, link);
+					} else {
+						console.error("Error: No short URLs found", links);
+					}
+					// console.log(message);
 				}).catch((error) => {
-					console.error(error);
+					console.error(`Error: ${error}`);
 				});
 			}
 			break;
@@ -858,9 +860,9 @@ async function handleMenuChoosen(info, tab) {
 /**
  * Apply (new) menu item settings by (re)creating or updating/refreshing the context menu.
  *
- * @param {string?} [exampleText=null]
- * @param {string?} [linkUrl=null]
- * @param {Object?} [tab=null]
+ * @param {string?} [exampleText]
+ * @param {string?} [linkUrl]
+ * @param {object?} [tab]
  * @returns {Promise<void>}
  */
 async function buildMenu(exampleText, linkUrl, tab) {
@@ -875,13 +877,13 @@ async function buildMenu(exampleText, linkUrl, tab) {
 		let links = null;
 
 		if (exampleText) {
-			const iri = IRIRE.exec(exampleText);
+			const iri = IRI_RE.exec(exampleText);
 			console.log(iri);
 			if (iri) {
 				console.assert(!URL.canParse || URL.canParse(exampleText), "Error: Invalid URI");
 				uri = new URL(exampleText);
 				if (reURL.test(uri.protocol)) {
-					// console.log(URLRE.exec(exampleText));
+					// console.log(URL_RE.exec(exampleText));
 					if (checkURL(exampleText, iri)) {
 						url = uri;
 					}
@@ -911,7 +913,7 @@ async function buildMenu(exampleText, linkUrl, tab) {
 					// console.log(message);
 				}
 			}).catch((error) => {
-				console.error(error);
+				console.error(`Error: ${error}`);
 			});
 		}
 
@@ -1291,6 +1293,8 @@ function getPSL(date, retry = 0) {
 			parsePSL(PSL);
 		} else {
 			console.error(response);
+
+			throw new Error(`HTTP status code ${response.status}`);
 		}
 
 		console.timeEnd(label);
@@ -1307,7 +1311,7 @@ function getPSL(date, retry = 0) {
 /**
  * Traverse Trie tree of objects to create RegEx.
  *
- * @param {Object.<string, Object|boolean>} tree
+ * @param {Object.<string, object | boolean>} tree
  * @returns {string}
  */
 function createRegEx(tree) {
@@ -1356,7 +1360,7 @@ function createTree(arr) {
 	for (const str of arr) {
 		let temp = tree;
 
-		for (const char of Array.from(punycode(str.replaceAll("*", "---")).replaceAll("---", "*")).reverse()) {
+		for (const char of Array.from(idna_encode(str.replaceAll("*", "---")).replaceAll("---", "*")).reverse()) {
 			if (!(char in temp)) {
 				temp[char] = {};
 			}
@@ -1408,7 +1412,7 @@ function parsePSL(PSL) {
 /**
  * Handle alarm.
  *
- * @param {Object} alarmInfo
+ * @param {object} alarmInfo
  * @returns {void}
  */
 function handleAlarm(alarmInfo) {
@@ -1428,7 +1432,7 @@ menus.onClicked.addListener(handleMenuChoosen);
 /**
  * Set settings.
  *
- * @param {Object} asettings
+ * @param {object} asettings
  * @returns {Promise<void>}
  */
 async function setSettings(asettings) {
@@ -1520,7 +1524,7 @@ async function init() {
 
 	buildMenu();
 
-	pasteSymbol = platformInfo.os === "mac" ? "\u2318" : "Ctrl";
+	pasteSymbol = platformInfo.os === "mac" ? "\u{2318}" : "Ctrl";
 }
 
 init();
@@ -1558,7 +1562,16 @@ browser.runtime.onInstalled.addListener((details) => {
 	const manifest = browser.runtime.getManifest();
 	switch (details.reason) {
 		case "install":
-			notification(`🎉 ${manifest.name} installed`, `Thank you for installing the “${TITLE}” add-on!\nVersion: ${manifest.version}\n\nOpen the options/preferences page to configure this extension.`);
+			if (settings.send) {
+				browser.notifications.create({
+					type: "basic",
+					iconUrl: browser.runtime.getURL("icons/icon_128.png"),
+					title: `🎉 ${manifest.name} installed`,
+					message: `Thank you for installing the “${TITLE}” add-on!\nVersion: ${manifest.version}\n\nClick to open the options/preferences page to configure this extension.`
+				}).then((notificationId) => {
+					notifications.set(notificationId, null);
+				});
+			}
 			break;
 		case "update":
 			if (settings.send) {

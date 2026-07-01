@@ -81,12 +81,14 @@ Pull requests welcome! Ideas for contributions:
 * Convert to [Manifest V3](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide/) (MV3)
 * Refactor into more modules
 * Add a test suite for the regular expressions
+* Support copying multiple links at once
 * Support creating [Text Fragment](https://developer.mozilla.org/docs/Web/URI/Fragment/Text_fragments) links (see [bug 1753933](https://bugzilla.mozilla.org/show_bug.cgi?id=1753933))
 * Support more than one top level context menu item (see [bug 1294429](https://bugzilla.mozilla.org/show_bug.cgi?id=1294429))
 * Support directly opening arbitrary URIs in Thunderbird (see [bug 1716200](https://bugzilla.mozilla.org/show_bug.cgi?id=1716200) and [bug 1828110](https://bugzilla.mozilla.org/show_bug.cgi?id=1828110))
 * Support directly opening `data:` and other privileged URIs in Firefox (see [bug 1317166](https://bugzilla.mozilla.org/show_bug.cgi?id=1317166) and [bug 1269456](https://bugzilla.mozilla.org/show_bug.cgi?id=1269456))
 * Support directly opening URLs in a private/incognito window in Firefox from Thunderbird (see [bug 1828089](https://bugzilla.mozilla.org/show_bug.cgi?id=1828089))
 * Support e-mail addresses in the message header and compose window in Thunderbird
+* Support generating `mid:` and `news:` URIs for the current message in Thunderbird
 * Get the suffixes directly from the browser instead of downloading the PSL (see [bug 1315558](https://bugzilla.mozilla.org/show_bug.cgi?id=1315558))
 * Support removing tracking parameters from URLs (see [bug 1899275](https://bugzilla.mozilla.org/show_bug.cgi?id=1899275))
 * Improve the performance
